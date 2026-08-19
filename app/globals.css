@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f1f0ea;
+  color: #191a16;
+}
+
+/* Le "cartel" : étiquette de type musée, élément signature du site.
+   Reprend le vocabulaire des cartels d'exposition (titre / semaine / dates)
+   avec un filet fin au-dessus, en petites capitales monospace. */
+.cartel {
+  border-top: 1px solid theme("colors.line");
+  padding-top: 0.6rem;
+}
+.cartel .cartel-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: theme("colors.patina.DEFAULT");
+}
+
+/* La "cimaise" : ligne de suspension décorative, référence à la tringle
+   d'accrochage physique d'une galerie. Utilisée avec parcimonie. */
+.cimaise {
+  position: relative;
+  height: 1px;
+  background: theme("colors.line");
+}
+.cimaise::before,
+.cimaise::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: theme("colors.patina.DEFAULT");
+}
+.cimaise::before {
+  left: 0;
+}
+.cimaise::after {
+  right: 0;
+}
+
+::selection {
+  background: theme("colors.patina.light");
+  color: theme("colors.ink");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.patina.DEFAULT");
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
