@@ -29,7 +29,7 @@ export default function BookingSection({
       setError(
         error.code === "23P01"
           ? "Cette semaine vient d'être réservée par quelqu'un d'autre, choisissez-en une autre."
-          : "Une erreur est survenue lors de la réservation."
+          : `Erreur : ${error.message} (code ${error.code ?? "inconnu"})`
       );
     } else {
       router.refresh();
